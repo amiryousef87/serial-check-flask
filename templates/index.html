@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>بررسی اصالت کالا</title>
+  <style>
+    body {
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #111827;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    #res {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #111827;
+    }
+    .valid {
+      color: #16a34a;
+    }
+    .invalid {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>بررسی اصالت کالا</h2>
+    <form id="f">
+      <input id="code" placeholder="کد سریال را وارد کنید">
+      <button>بررسی</button>
+    </form>
+    <div id="res"></div>
+  </div>
+
+<script>
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  let code = document.getElementById("code").value;
+  let r = await fetch("/verify", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({code})
+  });
+  let j = await r.json();
+  let resDiv = document.getElementById("res");
+  resDiv.innerText = j.message;
+  if (j.result === "valid") {
+    resDiv.className = "valid";
+  } else {
+    resDiv.className = "invalid";
+  }
+});
+</script>
+</body>
+</html>
